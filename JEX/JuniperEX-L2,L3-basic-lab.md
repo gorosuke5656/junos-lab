@@ -166,6 +166,40 @@ https://www.juniper.net/documentation/jp/ja/software/junos/network-mgmt/topics/t
 
 <img width="1387" height="718" alt="20" src="https://github.com/user-attachments/assets/f4a5b71c-471b-408d-840a-07ec113d6dab" />
 
+#### 【JuniperEXにおけるELSとNon-ELSにおける設定の違いについて】
+##### ELS<br>
+###### //アクセスポートの設定<br>
+set interfaces <interface-name> unit 0 family ethernet-switching interface-mode access<br>
+set interfaces <interface-name> unit 0 family ethernet-switching vlan members <vlan-name><br>
+
+###### //トランクポートの設定<br>
+set interfaces <interface-name> unit 0 family ethernet-switching interface-mode trunk<br>
+set interfaces <interface-name> unit 0 family ethernet-switching vlan members [ { all | <vlan-names> | <vlan-ids> } ]
+<br>
+
+###### //ネイティブVLANの設定<br>
+set interfaces <interface-name> native-vlan-id <native-vlan-id><br>
+
+###### //IRBの設定<br>
+set interfaces irb unit <unit-number> family inet address <address/prefix><br>
+set vlans <vlan-name> l3-interface irb.<unit-number><br>
+
+##### ■Non-ELS<br>
+######  //アクセスポートの設定<br>
+set interfaces <interface-name> unit 0 family ethernet-switching port-mode access<br>
+set interfaces <interface-name> unit 0 family ethernet-switching vlan members <vlan-name><br>
+
+######  //トランクポートの設定<br>
+set interfaces <interface-name> unit 0 family ethernet-switching port-mode trunk<br>
+set interfaces <interface-name> unit 0 family ethernet-switching vlan members [ { all | <vlan-names> | <vlan-ids> } ]
+<br>
+
+###### //ネイティブVLANの設定<br>
+set interfaces <interface-name> unit 0 family ethernet-switching native-vlan-id <native-vlan-id><br>
+
+###### //RVIの設定<br>
+set interfaces vlan unit <unit-number> family inet address <address/prefix><br>
+set vlans <vlan-name> l3-interface vlan.<unit-number><br>
 
 
 # ex2000-junos-verup
