@@ -7,6 +7,7 @@ Juniper SRX100　× 4<br>
 Juniper SRX220  × 2<br>
 Juniper vSRX(Ver15,Ver22)<br>
 Juniper EX2200　× 3(一時借用）<br>
+Juniper EX2300　× 1　<br>
 
 ## 内容<br>
 SRX100の取り扱い基礎　　　　　　　　　　：[進む](./SRX100-BASIC/basic.md) <br>
